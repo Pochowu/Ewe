@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark-green">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apprendre la Langue Ewé</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons CDN -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/dist/phosphor.js"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS pour les couleurs */
+        /* Thème sombre par défaut (Vert) */
+        :root {
+            --bg-primary: #1a2c20; /* Fond principal plus vert foncé */
+            --bg-secondary: #2d4837; /* Conteneur principal */
+            --bg-card: #1f3729; /* Fond des sections */
+            --bg-hover: #4a6855; /* Effet de survol */
+            --text-primary: #e2f0e2; /* Texte principal clair */
+            --text-secondary: #a0c0a0; /* Texte secondaire vert clair */
+            --text-accent: #4CAF50; /* Vert accent (green-500) */
+            --border-color: #4a6855; /* Bordures */
+            --button-primary-bg: #4CAF50; /* Bouton principal */
+            --button-primary-hover-bg: #388E3C; /* Bouton principal survol */
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --footer-bg: #1f3729; /* Fond du footer */
+            --footer-text: #a0c0a0; /* Texte du footer */
+        }
+
+        /* Thème clair (Bleu) */
+        html[data-theme="light"] {
+            --bg-primary: #e0e7ed; /* Fond principal très clair */
+            --bg-secondary: #f0f4f8; /* Conteneur principal */
+            --bg-card: #ffffff; /* Fond des sections */
+            --bg-hover: #dbeafe; /* Effet de survol */
+            --text-primary: #2d3748; /* Texte principal sombre */
+            --text-secondary: #4a5568; /* Texte secondaire gris */
+            --text-accent: #2563eb; /* Bleu accent (blue-700) */
+            --border-color: #cbd5e0; /* Bordures */
+            --button-primary-bg: #2563eb; /* Bouton principal */
+            --button-primary-hover-bg: #1d4ed8; /* Bouton principal survol */
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --footer-bg: #ffffff; /* Fond du footer */
+            --footer-text: #4a5568; /* Texte du footer */
+        }
+
+        /* Thème sombre (Or) */
+        html[data-theme="gold-dark"] {
+            --bg-primary: #201a12; /* Fond principal plus or foncé */
+            --bg-secondary: #48372d; /* Conteneur principal */
+            --bg-card: #37291f; /* Fond des sections */
+            --bg-hover: #68554a; /* Effet de survol */
+            --text-primary: #f0e2d5; /* Texte principal clair */
+            --text-secondary: #c0a08a; /* Texte secondaire or clair */
+            --text-accent: #DAA520; /* Or accent (goldenrod) */
+            --border-color: #68554a; /* Bordures */
+            --button-primary-bg: #DAA520; /* Bouton principal */
+            --button-primary-hover-bg: #B8860B; /* Bouton principal survol */
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --footer-bg: #37291f; /* Fond du footer */
+            --footer-text: #c0a08a; /* Texte du footer */
+        }
+
+        /* Appliquer les variables aux éléments Tailwind */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem 1rem;
+            box-sizing: border-box;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: var(--bg-secondary);
+            border-radius: 1.5rem;
+            box-shadow: 0 15px 30px var(--shadow-color);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+        }
+
+        /* Styles de l'en-tête (Header avec logo et titre) */
+        .app-header {
+            text-align: center;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .app-header .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .app-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            /* La couleur de fond du logo est maintenant gérée par l'image ou le conteneur si l'image est transparente */
+            object-fit: contain;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            border: 2px solid var(--border-color); /* La bordure s'adapte au thème */
+        }
+        .app-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-accent); /* Le titre principal utilise la couleur d'accent */
+            line-height: 1.2;
+            margin: 0;
+        }
+        .app-header p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+        h2 i {
+            color: var(--text-accent); /* Les icônes des titres de section utilisent la couleur d'accent */
+        }
+
+        .section-card {
+            background-color: var(--bg-card);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .text-content p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .text-content strong {
+            color: var(--text-accent);
+        }
+
+        .vocab-list, .phrase-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .list-item {
+            background-color: var(--border-color);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        .list-item span:first-child {
+            color: var(--text-accent);
+        }
+
+        .flashcard-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .flashcard {
+            background-color: var(--bg-hover);
+            border-radius: 1rem;
+            padding: 2rem;
+            width: 100%;
+            max-width: 350px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            cursor: pointer;
+        }
+        .flashcard:hover {
+            transform: translateY(-5px);
+        }
+
+        .flashcard-word-fr {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        .flashcard-word-ewe {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-accent);
+            display: none;
+        }
+        .flashcard-word-ewe.visible {
+            display: block;
+        }
+
+        .flashcard-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .action-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            color: var(--text-primary);
+            background-color: var(--button-primary-bg);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .action-button:hover {
+            background-color: var(--button-primary-hover-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+        .action-button:active {
+            transform: translateY(0);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4);
+        }
+        .action-button:disabled {
+            background-color: var(--border-color);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        #theme-toggle {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            padding: 0.6rem;
+            border-radius: 9999px;
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+        #theme-toggle:hover {
+            transform: scale(1.05);
+            background-color: var(--bg-hover);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        #theme-toggle svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .app-footer {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--footer-text);
+            font-size: 0.9rem;
+            margin-top: 2rem; /* Espace le footer du contenu */
+            background-color: var(--footer-bg); /* Fond du footer */
+            border-radius: 0 0 1.5rem 1.5rem; /* Coins arrondis en bas */
+            margin-left: -2rem; /* Compense le padding du container */
+            margin-right: -2rem; /* Compense le padding du container */
+            padding-left: 2rem; /* Rétablit le padding interne */
+            padding-right: 2rem; /* Rétablit le padding interne */
+            padding-bottom: 1.5rem; /* Padding en bas du footer */
+        }
+
+        @media (min-width: 640px) {
+            .vocab-list, .phrase-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 768px) {
+            .app-header h1 {
+                font-size: 3rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="app-header">
+            <div class="header-top">
+                <!-- Logo Ewé (utilisez votre propre image en remplaçant l'URL) -->
+                <img src="https://placehold.co/60x60/4CAF50/FFFFFF?text=EW" alt="Logo Ewé" class="app-logo">
+                <h1>Bienvenue pour apprendre l'Ewé !</h1>
+            </div>
+            <p class="text-secondary">Votre guide interactif pour la langue du Togo et du Ghana.</p>
+        </header>
+
+        <!-- Bouton de bascule de thème -->
+        <button id="theme-toggle" aria-label="Basculer le thème">
+            <svg id="sun-icon" class="text-yellow-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h1M3 12H2m15.395 7.605l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moon-icon" class="text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+        </button>
+
+        <!-- Section Introduction -->
+        <div class="section-card text-content">
+            <h2><i class="ph-fill ph-book-open inline-block mr-2"></i> Introduction à l'Ewé</h2>
+            <p>L'Ewé (ou Éwé) est une langue Gbe parlée au Togo et au sud-est du Ghana par plus de 20 millions de personnes. C'est une langue tonale, ce qui signifie que la signification d'un mot peut changer en fonction de la hauteur de la voix.</p>
+            <p>Apprendre l'Ewé vous ouvrira les portes d'une culture riche et vibrante. Commençons !</p>
+        </div>
+
+        <!-- Section Vocabulaire de base (Flashcards) -->
+        <div class="section-card flashcard-section">
+            <h2><i class="ph-fill ph-cards inline-block mr-2"></i> Vocabulaire Essentiel</h2>
+            <p class="text-secondary">Utilisez les cartes flash pour apprendre les mots de base.</p>
+            <div id="flashcard" class="flashcard">
+                <p id="flashcard-fr" class="flashcard-word-fr">Chargement...</p>
+                <p id="flashcard-ewe" class="flashcard-word-ewe">Chargement...</p>
+            </div>
+            <div class="flashcard-controls">
+                <button id="toggle-translation" class="action-button">Voir la traduction</button>
+                <button id="next-word" class="action-button">Mot suivant <i class="ph-fill ph-arrow-right ml-1"></i></button>
+            </div>
+        </div>
+
+        <!-- Section Phrases Courantes -->
+        <div class="section-card text-content">
+            <h2><i class="ph-fill ph-chat-circle-dots inline-block mr-2"></i> Phrases Courantes</h2>
+            <div class="phrase-list">
+                <div class="list-item"><span>Bonjour</span><span>Ɖoge!</span></div>
+                <div class="list-item"><span>Comment allez-vous ?</span><span>Éfoe?</span></div>
+                <div class="list-item"><span>Je vais bien</span><span>Meli etoe.</span></div>
+                <div class="list-item"><span>Merci</span><span>Akpe.</span></div>
+                <div class="list-item"><span>Au revoir</span><span>Ɖe ke.</span></div>
+                <div class="list-item"><span>Oui</span><span>Ee.</span></div>
+                <div class="list-item"><span>Non</span><span>Ao.</span></div>
+                <div class="list-item"><span>S'il vous plaît</span><span>Ɖe gbɔŋ.</span></div>
+                <div class="list-item"><span>Je m'appelle...</span><span>Ŋkɔnyee nye...</span></div>
+                <div class="list-item"><span>Je ne comprends pas</span><span>Nyemese o.</span></div>
+            </div>
+        </div>
+
+        <!-- Section Grammaire Simple -->
+        <div class="section-card text-content">
+            <h2><i class="ph-fill ph-scribble inline-block mr-2"></i> Grammaire de Base</h2>
+            <p>La structure de phrase de base en Ewé est généralement <strong>Sujet - Verbe - Objet</strong>, similaire au français.</p>
+            <p>Exemple :</p>
+            <ul class="list-disc list-inside ml-4 text-secondary">
+                <li><strong class="text-primary">Mí le suku yí.</strong> (Nous allons à l'école.)
+                    <ul class="list-disc list-inside ml-6 text-sm">
+                        <li><strong>Mí</strong> (Nous - Sujet)</li>
+                        <li><strong>le</strong> (aller - Verbe)</li>
+                        <li><strong>suku</strong> (école - Objet)</li>
+                        <li><strong>yí</strong> (à - Postposition)</li>
+                    </ul>
+                </li>
+            </ul>
+            <p class="mt-4">Les tons sont cruciaux. Un même mot peut avoir des sens différents selon si le ton est haut, bas, montant ou descendant.</p>
+        </div>
+
+        <!-- Section Notes Culturelles -->
+        <div class="section-card text-content">
+            <h2><i class="ph-fill ph-flower-lotus inline-block mr-2"></i> Notes Culturelles</h2>
+            <p>Les salutations sont très importantes en Ewé. Toujours saluer les aînés avec respect. Un simple "Ɖoge" peut être suivi d'une question sur le bien-être de la personne ou de sa famille.</p>
+            <p>Le respect est une valeur centrale dans la culture Ewé, et l'apprentissage de quelques mots et phrases peut grandement aider à établir des liens.</p>
+        </div>
+
+        <footer class="app-footer">
+            <p>&copy; 2023 Apprendre l'Ewé. Tous droits réservés.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggle = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+
+            // --- Logique du Mode Sombre/Clair ---
+            const themes = ['dark-green', 'light', 'gold-dark']; // Les thèmes disponibles
+            let currentThemeIndex = 0;
+
+            function updateThemeToggleIcon(themeName) {
+                const isLight = (themeName === 'light');
+                document.getElementById('sun-icon').classList.toggle('hidden', !isLight);
+                document.getElementById('moon-icon').classList.toggle('hidden', isLight);
+            }
+
+            function applyTheme(theme) {
+                htmlElement.setAttribute('data-theme', theme);
+                localStorage.setItem('ewe-theme', theme);
+                currentThemeIndex = themes.indexOf(theme); // Met à jour l'index
+                updateThemeToggleIcon(theme);
+
+                // Mettre à jour la couleur de fond du logo placeholder si elle correspond au thème
+                const logoImg = document.querySelector('.app-logo');
+                if (logoImg) {
+                    let logoBgColor = '';
+                    if (theme === 'dark-green') logoBgColor = '4CAF50'; // Vert pour le thème vert
+                    else if (theme === 'gold-dark') logoBgColor = 'DAA520'; // Or pour le thème or
+                    else logoBgColor = '2563eb'; // Bleu pour le thème clair
+
+                    // Garder le texte blanc sur le logo placeholder
+                    logoImg.src = `https://placehold.co/60x60/${logoBgColor}/FFFFFF?text=EW`;
+                }
+            }
+
+            // Initialisation du thème au chargement de la page
+            const savedTheme = localStorage.getItem('ewe-theme');
+            const prefersDarkSystem = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme && themes.includes(savedTheme)) {
+                applyTheme(savedTheme);
+            } else if (prefersDarkSystem) {
+                // Si le système préfère le mode sombre, utilise le thème sombre vert par défaut
+                applyTheme('dark-green');
+            } else {
+                // Sinon, utilise le thème clair par défaut
+                applyTheme('light');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+                const nextTheme = themes[currentThemeIndex];
+                applyTheme(nextTheme);
+            });
+            // --- Fin Logique du Mode Sombre/Clair ---
+
+            // --- Logique Flashcard ---
+            const vocabulary = [
+                { fr: "Bonjour", ewe: "Ɖoge" },
+                { fr: "Merci", ewe: "Akpe" },
+                { fr: "Oui", ewe: "Ee" },
+                { fr: "Non", ewe: "Ao" },
+                { fr: "Eau", ewe: "Tsí" },
+                { fr: "Maison", ewe: "Aƒe" },
+                { fr: "Manger", ewe: "Du" },
+                { fr: "Boire", ewe: "No" },
+                { fr: "Un", ewe: "Énù" },
+                { fr: "Deux", ewe: "Éve" },
+                { fr: "Trois", ewe: "Etɔ̃" },
+                { fr: "Quatre", ewe: "Éné" },
+                { fr: "Cinq", ewe: "Aɖe" }
+            ];
+
+            let currentVocabIndex = 0;
+            const flashcardFr = document.getElementById('flashcard-fr');
+            const flashcardEwe = document.getElementById('flashcard-ewe');
+            const toggleTranslationButton = document.getElementById('toggle-translation');
+            const nextWordButton = document.getElementById('next-word');
+
+            function loadFlashcard() {
+                flashcardFr.textContent = vocabulary[currentVocabIndex].fr;
+                flashcardEwe.textContent = vocabulary[currentVocabIndex].ewe;
+                flashcardEwe.classList.remove('visible'); // Cacher la traduction
+                toggleTranslationButton.textContent = "Voir la traduction";
+            }
+
+            toggleTranslationButton.addEventListener('click', () => {
+                flashcardEwe.classList.toggle('visible');
+                if (flashcardEwe.classList.contains('visible')) {
+                    toggleTranslationButton.textContent = "Cacher la traduction";
+                } else {
+                    toggleTranslationButton.textContent = "Voir la traduction";
+                }
+            });
+
+            nextWordButton.addEventListener('click', () => {
+                currentVocabIndex = (currentVocabIndex + 1) % vocabulary.length;
+                loadFlashcard();
+            });
+
+            // Initialiser la première carte flash
+            loadFlashcard();
+            // --- Fin Logique Flashcard ---
+        });
+    </script>
+</body>
+</html>
